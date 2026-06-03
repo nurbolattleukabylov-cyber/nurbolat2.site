@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurbo1at - Тіркелу Платформасы</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #1a1936 0%, #0e0d1a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 20px;
+            color: #f3f4f6;
+        }
+
+        .brand-logo {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe, #0000f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(79, 172, 254, 0.6));
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .lang-switcher {
+            align-self: flex-end;
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 6px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #0e0d1a;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.05);
+        }
+
+        .registration-card {
+            padding: 45px;
+        }
+
+        .card-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            font-size: 15px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #00f2fe;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+            cursor: pointer;
+        }
+
+        select.form-control option {
+            background-color: #1a1936;
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 14px;
+            color: #0e0d1a;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 242, 254, 0.5);
+            opacity: 0.95;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .qr-card {
+            padding: 35px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00f2fe;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .qr-code-wrapper {
+            background: rgb(255, 255, 255);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .qr-code-wrapper img {
+            display: block;
+            width: 140px;
+            height: 140px;
+        }
+
+        .participants-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .participants-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .participants-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .counter-num {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(to right, #fff, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .counter-label {
+            font-size: 11px;
+            color: #6b7280;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .participants-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: #00f2fe;
+            color: #00f2fe;
+        }
+
+        /* ЖАҢА: Тізімді толық тазалау батырмасының стилі */
+        .clear-all-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        .clear-all-btn:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #fff;
+        }
+
+        .list-container {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .list-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .list-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .list-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.3);
+            border-radius: 10px;
+        }
+
+        .participant-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between; /* Элементтерді екі шетке созу үшін */
+            gap: 15px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-left-side {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .avatar-icon {
+            background: rgba(79, 172, 254, 0.15);
+            color: #00f2fe;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .info-block h4 {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-meta {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .info-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .date-text {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        /* ЖАҢА: Жеке адамды өшіру батырмасы (X) */
+        .delete-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: #fff;
+            border-color: #ef4444;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(14, 13, 26, 0.95);
+            border: 1px solid #00f2fe;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .brand-logo {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-logo">NURBO1AT</div>
+
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLanguage('kk', this)">Қазақша</button>
+        <button class="lang-btn" onclick="switchLanguage('ru', this)">Русский</button>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="card registration-card">
+            <h2 class="card-title" id="text-title">Тіркелу</h2>
+            <p class="card-subtitle" id="text-subtitle">Қатысу үшін форманы толтырыңыз</p>
+            
+            <form id="regForm">
+                <div class="form-group">
+                    <label id="text-label-name">Сіздің аты-жөніңіз:</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Аты-жөніңізді енгізіңіз" required>
+                </div>
+                
+                <div class="form-group">
+                    <label id="text-label-role">Лауазымыңыз:</label>
+                    <select id="role" class="form-control">
+                        <option value="📋 Мұғалім">📋 Мұғалім / Преподаватель</option>
+                        <option value="🧑‍🎓 Студент">🧑‍🎓 Студент</option>
+                        <option value="💼 Басқа">💼 Басқа / Другое</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label id="text-label-region">Облысыңыз:</label>
+                    <select id="region" class="form-control">
+                        <option value="Алматы облысы">Алматы облысы</option>
+                        <option value="Астана қаласы">Астана қаласы</option>
+                        <option value="Шымкент қаласы">Шымкент қаласы</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="text-btn-submit">Тіркелу</button>
+            </form>
+        </div>
+
+        <div class="right-column">
+            
+            <div class="card qr-card">
+                <div class="qr-title" id="text-qr-title">QR АРҚЫЛЫ ТІРКЕЛУ</div>
+                <div class="qr-code-wrapper">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://example.com/register" alt="QR">
+                </div>
+            </div>
+
+            <div class="card participants-card">
+                <div class="participants-header">
+                    <div class="participants-title" id="text-part-title">Тіркелген қатысушылар</div>
+                    <div class="counter-num" id="totalCounter">0</div>
+                    <div class="counter-label" id="text-part-all">Барлығы</div>
+                </div>
+                
+                <div class="participants-body">
+                    <div class="filter-wrapper" id="filterContainer">
+                        <button class="filter-btn active" onclick="filterParticipants('Барлығы', this)">Барлығы</button>
+                        <button class="filter-btn" onclick="filterParticipants('Алматы облысы', this)">Алматы</button>
+                        <button class="filter-btn" onclick="filterParticipants('Астана қаласы', this)">Астана</button>
+                        <button class="filter-btn" onclick="filterParticipants('Шымкент қаласы', this)">Шымкент</button>
+                        <button class="filter-btn clear-all-btn" id="text-btn-clear" onclick="clearAllParticipants()">🗑 Тазалау</button>
+                    </div>
+                    
+                    <div class="list-container" id="participantsList">
+                        </div>
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast" id="toastMessage">Сіз сәтті тіркелдіңіз!</div>
+
+    <script>
+        // Бастапқы тізімді бос қылдым (Өзіңіз таза парақтан бастау үшін)
+        let participants = [
+            { id: 1, name: "Ибраимбаев Багдат Баккыдырович", region: "Алматы облысы", role: "📋 Мұғалім", date: "03.06.2026 11:23:20" },
+            { id: 2, name: "Ахметов Нұрлан Серікұлы", region: "Алматы облысы", role: "📋 Мұғалім", date: "03.06.2026 11:45:12" }
+        ];
+
+        let currentFilter = "Барлығы";
+        let currentLang = "kk";
+
+        const translations = {
+            kk: {
+                title: "Тіркелу", subtitle: "Қатысу үшін форманы толтырыңыз",
+                name: "Сіздің аты-жөніңіз:", placeholder: "Аты-жөніңізді енгізіңіз",
+                role: "Лауазымыңыз:", region: "Облысыңыз:", submit: "Тіркелу",
+                qr: "QR АРҚЫЛЫ ТІРКЕЛУ", partTitle: "Тіркелген қатысушылар", all: "Барлығы",
+                filterAll: "Барлығы", clearBtn: "🗑 Тазалау", toast: "Сіз сәтті тіркелдіңіз!",
+                toastDelete: "Қатысушы өшірілді!", toastClear: "Тізім толықтай тазаланды!"
+            },
+            ru: {
+                title: "Регистрация", subtitle: "Заполните форму для участия",
+                name: "Ваше ФИО:", placeholder: "Введите ваше ФИО",
+                role: "Должность:", region: "Область/Город:", submit: "Зарегистрироваться",
+                qr: "РЕГИСТРАЦИЯ ЧЕРЕЗ QR", partTitle: "Зарегистрированные участники", all: "Всего",
+                filterAll: "Все", clearBtn: "🗑 Очистить", toast: "Вы успешно зарегистрировались!",
+                toastDelete: "Участник удален!", toastClear: "Список полностью очищен!"
+            }
+        };
+
+        // Форма жіберілгенде
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('fullName');
+            const roleSelect = document.getElementById('role');
+            const regionSelect = document.getElementById('region');
+
+            const now = new Date();
+            const dateStr = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+            // Бірегей ID генерациялау (өшіруге ыңғайлы болу үшін)
+            const uniqueId = Date.now();
+
+            const newParticipant = {
+                id: uniqueId,
+                name: nameInput.value,
+                region: regionSelect.value,
+                role: roleSelect.value,
+                date: dateStr
+            };
+
+            participants.unshift(newParticipant);
+            updateParticipantsList();
+            
+            nameInput.value = '';
+            showToast(translations[currentLang].toast);
+        });
+
+        // Экрандағы тізімді жаңарту
+        function updateParticipantsList() {
+            const listContainer = document.getElementById('participantsList');
+            listContainer.innerHTML = '';
+
+            const filtered = participants.filter(p => currentFilter === "Барлығы" || p.region === currentFilter);
+
+            filtered.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'participant-item';
+                item.innerHTML = `
+                    <div class="item-left-side">
+                        <div class="avatar-icon">⚡</div>
+                        <div class="info-block">
+                            <h4>${p.name}</h4>
+                            <div class="info-meta">
+                                <span style="color: #00f2fe;">🔹 ${p.region}</span>
+                                <span>${p.role}</span>
+                            </div>
+                            <div class="date-text">${p.date}</div>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteParticipant(${p.id})">&times;</button>
+                `;
+                listContainer.appendChild(item);
+            });
+
+            document.getElementById('totalCounter').innerText = filtered.length;
+        }
+
+        // ЖЕКЕ АДАМДЫ ӨШІРУ ФУНКЦИЯСЫ
+        function deleteParticipant(id) {
+            // Массив ішінен осы ID-ді алып тастау
+            participants = participants.filter(p => p.id !== id);
+            updateParticipantsList();
+            showToast(translations[currentLang].toastDelete);
+        }
+
+        // БАРЛЫҚ ТІЗІМДІ ТАЗАЛАУ ФУНКЦИЯСЫ
+        function clearAllParticipants() {
+            if (confirm(currentLang === "kk" ? "Тізімді толық тазалауды растайсыз ба?" : "Вы уверены, что хотите очистить весь список?")) {
+                participants = []; // Массивті босату
+                updateParticipantsList();
+                showToast(translations[currentLang].toastClear);
+            }
+        }
+
+        // Фильтрация
+        function filterParticipants(region, button) {
+            if(button.classList.contains('clear-all-btn')) return; // Тазалау батырмасы болса сүзгіні бұзбау
+            
+            currentFilter = region;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if(!btn.classList.contains('clear-all-btn')) btn.classList.remove('active');
+            });
+            button.add ? button.add('active') : button.classList.add('active');
+
+            updateParticipantsList();
+        }
+
+        // Тіл ауыстыру
+        function switchLanguage(lang, button) {
+            currentLang = lang;
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const t = translations[lang];
+            document.getElementById('text-title').innerText = t.title;
+            document.getElementById('text-subtitle').innerText = t.subtitle;
+            document.getElementById('text-label-name').innerText = t.name;
+            document.getElementById('fullName').placeholder = t.placeholder;
+            document.getElementById('text-label-role').innerText = t.role;
+            document.getElementById('text-label-region').innerText = t.region;
+            document.getElementById('text-btn-submit').innerText = t.submit;
+            document.getElementById('text-qr-title').innerText = t.qr;
+            document.getElementById('text-part-title').innerText = t.partTitle;
+            document.getElementById('text-part-all').innerText = t.all;
+            document.getElementById('text-btn-clear').innerText = t.clearBtn;
+
+            const filterContainer = document.getElementById('filterContainer');
+            filterContainer.children[0].innerText = t.filterAll;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Бастапқы іске қосу
+        updateParticipantsList();
+    </script>
+</body>
+</html>
